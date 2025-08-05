@@ -1,0 +1,342 @@
+/* --- Global Styles & Setup --- */
+:root {
+    --primary-red: #c91e16; /* Updated primary accent color */
+    --light-red-gradient: #FDE8E7; /* Adjusted for new primary red */
+    --text-dark: #333;
+    --text-light: #FFFFFF;
+    --background-white: #FFFFFF;
+    --shadow-light: rgba(0, 0, 0, 0.08);
+    --shadow-red: rgba(201, 30, 22, 0.4); /* Adjusted for new primary red */
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--background-white);
+    color: var(--text-dark);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+#app-container {
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+/* --- View Management --- */
+.hidden {
+    display: none !important;
+}
+
+/* --- Authentication & Forms --- */
+#auth-view h1, #onboarding-view h1 {
+    margin-bottom: 40px;
+}
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    max-width: 300px;
+}
+input[type="email"], input[type="password"] {
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1em;
+}
+button {
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: bold;
+    padding: 15px;
+    border-radius: 50px;
+    border: none;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+form button {
+    background-color: var(--primary-red); /* Changed to accent red */
+    color: var(--text-light);
+}
+form button:hover {
+    background-color: #a81a13; /* Slightly darker red for hover */
+}
+#auth-view p {
+    margin-top: 20px;
+}
+#auth-view a {
+    color: var(--primary-red);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* --- Tracker View Headers --- */
+/* Removed .tracker-top-info styles from here */
+
+/* Original red header for date/score */
+.tracker-main-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    background-color: var(--primary-red);
+    color: var(--text-light);
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.tracker-main-header h2 {
+    margin: 0;
+    font-size: 1.2em;
+}
+
+
+/* --- Habit Buttons --- */
+#habit-buttons-container {
+    width: 100%;
+    max-width: 300px; /* Limit habit button container width */
+    margin: 0 auto; /* Center the container horizontally */
+}
+.habit-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin: 15px auto;
+    background: linear-gradient(to right, var(--background-white), var(--light-red-gradient));
+    box-shadow: 0 4px 12px var(--shadow-light);
+    transition: all 0.2s ease-in-out;
+}
+.habit-button.is-completed {
+    background: var(--primary-red);
+    color: var(--text-light);
+    box-shadow: 0 4px 15px var(--shadow-red);
+}
+.habit-button.is-completed::before {
+    content: '\2713';
+    margin-right: 10px;
+    font-weight: bold;
+}
+.habit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* --- Footer & Lock Button --- */
+#tracker-view footer {
+    margin-top: 30px;
+    padding-top: 0;
+    width: 100%;
+    max-width: 300px; /* Re-added max-width to align with habit buttons */
+    margin: 30px auto 0 auto; /* Center the footer itself */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+#lock-day-button {
+    width: 100%;
+    background-color: var(--primary-red);
+    color: var(--text-light);
+}
+
+/* Style for the "View My Progress" link */
+#view-progress-link {
+    color: var(--text-dark); /* Changed to dark gray */
+    font-weight: bold;
+    text-decoration: none;
+    /* Removed display: block; margin: 0 auto; width: fit-content; as parent flex handles centering */
+}
+
+/* New styles for the moved user email and logout button container */
+.tracker-bottom-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 300px; /* Match other footer/content elements */
+    margin-top: 20px; /* Space above it from the link */
+    color: var(--text-dark);
+}
+
+/* --- Confirmation Modal --- */
+#confirmation-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.modal-content {
+    background-color: var(--background-white);
+    padding: 30px;
+    border-radius: 12px;
+    width: 80%;
+    max-width: 350px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+.modal-content button {
+    margin-top: 10px;
+    width: 100%;
+}
+#confirm-lock-btn {
+    background-color: var(--primary-red);
+    color: var(--text-light);
+}
+#cancel-lock-btn {
+    background-color: #ccc;
+    color: #333;
+}
+
+/* --- Progress View --- */
+#progress-view {
+    width: 100%;
+    max-width: 400px; /* Matches app-container */
+    margin: 0 auto; /* Center the entire progress view */
+    display: flex; /* Enable flexbox for vertical centering */
+    flex-direction: column; /* Stack children vertically */
+    align-items: center; /* Center children horizontally */
+    padding: 20px; /* Add padding consistent with app-container */
+    box-sizing: border-box;
+}
+
+#progress-view #back-to-tracker-link {
+    color: var(--primary-red);
+    font-weight: bold;
+    text-decoration: none;
+    margin-bottom: 15px; /* Space below the link */
+    /* Centering handled by parent #progress-view's align-items */
+}
+
+#progress-view header {
+    /* Removed display: flex, justify-content, align-items as parent flex handles it */
+    margin-bottom: 20px;
+    width: 100%;
+    max-width: 300px; /* Keep this to align with habit buttons */
+    /* Centering handled by parent #progress-view's align-items */
+}
+
+#progress-view header h1 {
+    font-size: 1.8em;
+    color: var(--text-dark);
+    margin: 0;
+    text-align: center; /* Ensure the H1 text itself is centered */
+}
+
+#progress-metrics {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 30px;
+    width: 100%;
+    max-width: 300px; /* Keep this to align with habit buttons */
+    /* Centering handled by parent #progress-view's align-items */
+}
+
+.progress-card {
+    background-color: var(--background-white);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px var(--shadow-light);
+    text-align: center;
+    flex: 1;
+}
+
+.progress-card h3 {
+    color: var(--primary-red);
+    margin-top: 0;
+    font-size: 1.3em;
+}
+
+.progress-card p {
+    font-size: 2.5em;
+    font-weight: bold;
+    margin: 10px 0 0;
+    color: var(--text-dark);
+}
+
+/* --- Mobile Optimizations --- */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+        align-items: flex-start;
+    }
+
+    #app-container {
+        padding: 10px;
+    }
+
+    /* Removed .tracker-top-info mobile styles */
+
+    .tracker-main-header {
+        flex-direction: column; /* Keep centered on mobile */
+        align-items: center;
+        gap: 10px; /* Adjusted gap */
+        padding: 10px 15px;
+        border-radius: 10px;
+    }
+
+    #auth-view, #onboarding-view, #tracker-view, #progress-view {
+        padding: 15px;
+    }
+
+    .habit-button {
+        padding: 12px;
+        font-size: 1em;
+    }
+
+    #lock-day-button {
+        padding: 12px;
+        font-size: 1em;
+    }
+
+    .modal-content {
+        padding: 20px;
+    }
+
+    #progress-view header h1 {
+        font-size: 1.5em;
+    }
+
+    .progress-card {
+        padding: 20px;
+    }
+
+    .progress-card p {
+        font-size: 2em;
+    }
+
+    /* Mobile styles for the new tracker-bottom-info */
+    .tracker-bottom-info {
+        flex-direction: column;
+        align-items: flex-start; /* Align email and button to the left */
+        gap: 5px; /* Smaller gap between email and button */
+        margin-top: 15px; /* Adjust margin for mobile */
+    }
+
+    .tracker-bottom-info #logout-btn {
+        width: 100%; /* Make logout button full width on mobile */
+        margin-top: 5px; /* Small margin below email */
+    }
+}
+
+/* Desktop/Tablet specific adjustments */
+@media (min-width: 601px) {
+    #progress-metrics {
+        flex-direction: row;
+        justify-content: space-around;
+    }
+}

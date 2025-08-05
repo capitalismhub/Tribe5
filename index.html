@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tribe 5 Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <main id="app-container">
+
+        <!-- View 1: Authentication (Visible by default) -->
+        <div id="auth-view">
+            <h1>Tribe 5 Tracker</h1>
+            <div id="login-container">
+                <h2>Login</h2>
+                <form id="login-form">
+                    <input type="email" id="login-email" placeholder="Email" required>
+                    <input type="password" id="login-password" placeholder="Password" required>
+                    <button type="submit">Login</button>
+                </form>
+                <p>No account? <a href="#" id="show-signup">Sign Up</a></p>
+            </div>
+            <div id="signup-container" class="hidden">
+                <h2>Sign Up</h2>
+                <form id="signup-form">
+                    <input type="email" id="signup-email" placeholder="Email" required>
+                    <input type="password" id="signup-password" placeholder="Password" required>
+                    <button type="submit">Sign Up</button>
+                </form>
+                <p>Have an account? <a href="#" id="show-login">Login</a></p>
+            </div>
+        </div>
+
+        <!-- View 2: Onboarding (Initially hidden) -->
+        <div id="onboarding-view" class="hidden">
+            <h1>Welcome!</h1>
+            <p>Here’s how it works:</p>
+            <ul>
+                <li>Tap a habit when you complete it.</li>
+                <li>A 'Lock' button will appear to save your score.</li>
+                <li>Once locked, your day is final. Focus on tomorrow!</li>
+            </ul>
+            <button id="start-tracking-btn">Let's Go!</button>
+        </div>
+
+        <!-- View 3: Main Tracker (Initially hidden) -->
+        <div id="tracker-view" class="hidden">
+            <!-- Removed tracker-top-info header from here -->
+            <header class="tracker-main-header"> <!-- Original red header for date/score -->
+                <div class="header-left">
+                    <h2 id="tracker-header">Today is [Date]</h2>
+                </div>
+            </header>
+            <div id="habit-buttons-container">
+                <button class="habit-button" id="habit-time">Time</button>
+                <button class="habit-button" id="habit-relationships">Relationships</button>
+                <button class="habit-button" id="habit-income">Income</button>
+                <button class="habit-button" id="habit-body">Body</button>
+                <button class="habit-button" id="habit-expansion">Expansion</button>
+            </div>
+            <footer>
+                <button id="lock-day-button" class="hidden">Lock in 0/5</button>
+                <a href="#" id="view-progress-link">View My Progress</a>
+                <!-- Moved user email and logout here -->
+                <div class="tracker-bottom-info">
+                    <p id="user-email-display"></p>
+                    <button id="logout-btn">Logout</button>
+                </div>
+            </footer>
+        </div>
+
+        <!-- View 4: Progress View (Initially hidden) -->
+        <div id="progress-view" class="hidden">
+            <!-- Moved "Back to Tracker" link here, above the header -->
+            <a href="#" id="back-to-tracker-link">Back to Tracker</a>
+            <header>
+                <h1>My Progress</h1>
+            </header>
+            <div id="progress-metrics">
+                <div class="progress-card">
+                    <h3>Current Streak</h3>
+                    <p><span id="current-streak">0</span> days</p>
+                </div>
+                <div class="progress-card">
+                    <h3>Total Days Logged</h3>
+                    <p><span id="total-days-logged">0</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- View 5: Confirmation Modal (Initially hidden) -->
+        <div id="confirmation-modal" class="hidden">
+            <div class="modal-content">
+                <h2>Commit to Today?</h2>
+                <p id="modal-text">You are about to lock a score of X/5. This cannot be changed.</p>
+                <button id="cancel-lock-btn">Cancel</button>
+                <button id="confirm-lock-btn">Confirm & Lock</button>
+            </div>
+        </div>
+
+    </main>
+
+    <script type="module" src="firebase-config.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>
